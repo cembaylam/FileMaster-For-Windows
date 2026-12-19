@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22621.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.22621.0</SupportedOSPlatformVersion>
+    <RootNamespace>FileMaster</RootNamespace>
+    <AssemblyName>FileMaster</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\FileMaster.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>FileMaster</Product>
+    <Description>Keyboard-driven file manager for Windows 11</Description>
+    <!-- the installer folder has its own project; keep it out of this project's globbing -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);installer\**;artifacts\**</DefaultItemExcludes>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TieredPGO>true</TieredPGO>
+    <TieredCompilationQuickJitForLoops>true</TieredCompilationQuickJitForLoops>
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- window / taskbar icon is set at runtime from this copy (the exe icon itself comes from ApplicationIcon) -->
+    <None Include="Assets\FileMaster.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\FileMaster.ico" />
+    <!-- Fira Code (SIL Open Font License) ships with the app, so code/hex text looks the same on every PC; see Assets\Fonts\NOTICE.txt -->
+    <Content Include="Assets\Fonts\*" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Markdig" Version="0.*" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.*" />
+    <PackageReference Include="LibVLCSharp.WinUI" Version="3.*" />
+    <PackageReference Include="SharpCompress" Version="0.50.7" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.*" />
+  </ItemGroup>
+
+</Project>

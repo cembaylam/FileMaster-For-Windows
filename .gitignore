@@ -1,0 +1,8 @@
+bin/
+obj/
+artifacts/
+installer/bin/
+installer/obj/
+.vs/
+*.user
+CLAUDE.md

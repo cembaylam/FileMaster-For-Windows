@@ -1,0 +1,20 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <!-- Builds FileMaster.msi from the self-contained publish folder. Use installer\build-installer.ps1, it does both steps. -->
+  <PropertyGroup>
+    <OutputName>FileMaster</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <Platforms>x64</Platforms>
+    <Platform>x64</Platform>
+    <!-- ICE03: a handful of third-party DLLs (libvlc/WinUI) carry multi-language version resources that fail the strict
+         Language column check; the files install fine, so this one check is suppressed. All other ICE checks stay on. -->
+    <SuppressIces>ICE03</SuppressIces>
+    <!-- AppPublishDir and ProductVersion are passed in by build-installer.ps1 -->
+    <DefineConstants>$(DefineConstants);AppDir=$(AppPublishDir);ProductVersion=$(ProductVersion)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+
+</Project>
